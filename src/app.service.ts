@@ -1,12 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { Response } from 'express';
+import { Injectable, StreamableFile } from '@nestjs/common';
+import { createReadStream } from 'fs';
 import { join } from 'path';
 
 @Injectable()
 export class AppService {
-  getFileByName(fileName: string, res: Response) {
-    const filePath = join(process.cwd(), 'public', fileName);
+  getFileByName(fileName: string): StreamableFile {
+    const file = createReadStream(join(process.cwd(), 'files', fileName));
 
-    return res.sendFile(filePath);
+    return new StreamableFile(file, {
+      type: 'image/png',
+    });
   }
 }
